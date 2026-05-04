@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Receptionist for Med Spas — Never Miss a Lead</title>
+  <meta name="description" content="An AI receptionist trained for med spas. Responds to Instagram DMs in seconds, qualifies leads, and books consults around the clock.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream-bg: #FAF5EF;
+      --cream-soft: #FDFAF6;
+      --pink-soft: #F4DCD4;
+      --pink-medium: #E8BFB6;
+      --rose: #C97B7B;
+      --rose-deep: #B86A6A;
+      --gold: #C9A961;
+      --gold-deep: #A8884A;
+      --ink: #2C2520;
+      --ink-soft: #6B6259;
+      --border: #EBDFD2;
+      --shadow-sm: 0 2px 8px rgba(44, 37, 32, 0.05);
+      --shadow-md: 0 8px 24px rgba(44, 37, 32, 0.08);
+      --shadow-lg: 0 20px 50px rgba(44, 37, 32, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--cream-bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 72px 0; }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-block;
+      padding: 16px 32px;
+      background: var(--rose);
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: -0.005em;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-md);
+    }
+    .btn:hover {
+      background: var(--rose-deep);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lg);
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .btn-large { padding: 20px 40px; font-size: 1.0625rem; }
+
+    /* === HERO === */
+    .hero {
+      background: radial-gradient(ellipse at top, var(--pink-soft) 0%, var(--cream-bg) 65%);
+      padding: 96px 0 88px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      max-width: 800px;
+      margin: 0 auto 24px;
+      color: var(--ink);
+    }
+    .hero .subhead {
+      font-size: 1.0625rem;
+      color: var(--ink-soft);
+      max-width: 640px;
+      margin: 0 auto 36px;
+      line-height: 1.55;
+    }
+
+    /* === PROBLEM === */
+    .problem { background: var(--cream-soft); }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 36px 28px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-card .stat-number {
+      font-size: 2.75rem;
+      font-weight: 600;
+      color: var(--rose);
+      margin-bottom: 12px;
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+    .stat-card .stat-icon {
+      width: 44px;
+      height: 44px;
+      margin: 6px auto 18px;
+      color: var(--rose);
+      display: block;
+    }
+    .stat-card .stat-label {
+      color: var(--ink-soft);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .problem-text {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    /* === SECTION HEADERS === */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-header h2 {
+      font-size: 1.875rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.2;
+    }
+
+    /* === SOLUTION (feature grid) === */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .feature-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .feature-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .feature-card h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .feature-card p {
+      color: var(--ink-soft);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    /* === HOW IT WORKS === */
+    .how-it-works { background: var(--cream-soft); }
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .step {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-number {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.125rem;
+    }
+    .step-content h3 {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: -0.005em;
+    }
+    .step-content p {
+      color: var(--ink-soft);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* === WHAT YOU GET === */
+    .feature-list {
+      max-width: 680px;
+      margin: 0 auto;
+      list-style: none;
+    }
+    .feature-list li {
+      padding: 18px 0 18px 40px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      color: var(--ink);
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .feature-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 22px;
+      width: 24px;
+      height: 24px;
+      background: var(--gold);
+      border-radius: 50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-size: 14px 14px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* === WHO THIS IS FOR === */
+    .who { background: var(--cream-soft); }
+    .who h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+      margin: 0 auto 32px;
+      max-width: 740px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .qualifier-list {
+      max-width: 580px;
+      margin: 0 auto;
+      list-style: none;
+    }
+    .qualifier-list li {
+      padding: 14px 0 14px 32px;
+      position: relative;
+      color: var(--ink-soft);
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+    .qualifier-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    /* === PRICING === */
+    .pricing {
+      text-align: center;
+      background: linear-gradient(180deg, var(--cream-bg) 0%, var(--pink-soft) 100%);
+    }
+    .pricing-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px 36px;
+      max-width: 460px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+    }
+    .pricing-eyebrow {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+    .pricing-card .price {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+      line-height: 1.1;
+    }
+    .pricing-card .price small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--ink-soft);
+    }
+    .free-banner {
+      display: inline-block;
+      background: var(--gold);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+    }
+
+    /* === FINAL CTA === */
+    .final-cta {
+      text-align: center;
+      background: var(--ink);
+      color: white;
+    }
+    .final-cta h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 16px;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .final-cta p {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 1.0625rem;
+      max-width: 580px;
+      margin: 0 auto 36px;
+      line-height: 1.55;
+    }
+    .final-cta .btn { background: var(--gold); }
+    .final-cta .btn:hover { background: var(--gold-deep); }
+
+    /* === FOOTER === */
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.55);
+      text-align: center;
+      padding: 32px 24px 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.875rem;
+    }
+    footer a {
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    footer a:hover { color: white; }
+    footer .footer-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+      align-items: center;
+    }
+    footer .sep { opacity: 0.4; }
+
+    /* === TABLET / DESKTOP (≥768px) === */
+    @media (min-width: 768px) {
+      body { font-size: 18px; }
+      section { padding: 104px 0; }
+
+      .hero { padding: 136px 0 120px; }
+      .hero h1 { font-size: 3.5rem; }
+      .hero .subhead { font-size: 1.25rem; }
+
+      .section-header h2 { font-size: 2.375rem; }
+
+      .stat-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .stat-card { padding: 44px 24px; }
+      .stat-card .stat-number { font-size: 3.25rem; }
+      .stat-card .stat-icon { width: 52px; height: 52px; }
+
+      .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .who h2 { font-size: 1.875rem; }
+
+      .pricing-card { padding: 56px 48px; }
+      .pricing-card .price { font-size: 3rem; }
+
+      .final-cta h2 { font-size: 2.625rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Your med spa's social media works 24/7. Why doesn't your inbox?</h1>
+      <p class="subhead">81% of Instagram leads are lost if not answered within an hour. Your AI receptionist responds in seconds, qualifies the lead, and books the consult — without you lifting a finger.</p>
+      <a href="https://calendly.com/your-link" class="btn btn-large">Book a 15-minute live demo →</a>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="container">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">81%</div>
+          <div class="stat-label">of leads lost if not contacted within 1 hour</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">DMs per week for a typical med spa</div>
+        </div>
+        <div class="stat-card">
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <div class="stat-label">Most answered evenings, weekends, or never</div>
+        </div>
+      </div>
+      <p class="problem-text">You didn't get into aesthetics to monitor an inbox. But every DM that goes unanswered is a real person, often with real money to spend, finding someone else.</p>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>An AI receptionist trained for med spas.</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Always on.</h3>
+          <p>Responds in under 30 seconds, 24/7. Holidays, weekends, after-hours.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Smart enough to qualify.</h3>
+          <p>Asks the right questions. Filters out tire-kickers. Books real prospects.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Books straight to your calendar.</h3>
+          <p>Google Calendar integration, no double-bookings, automatic confirmations and reminders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>How it works</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Setup (1 hour with you).</h3>
+            <p>We learn your services, prices, and brand voice.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Goes live.</h3>
+            <p>Every Instagram DM, comment, or message gets an instant, on-brand response.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>You see results.</h3>
+            <p>Booked appointments show up in your calendar. Weekly report shows what came in and how it converted.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>What you get</h2>
+      </div>
+      <ul class="feature-list">
+        <li>24/7 AI receptionist trained on YOUR services and voice</li>
+        <li>Instagram DM + comment-to-DM automation</li>
+        <li>Automatic appointment booking to your Google Calendar</li>
+        <li>Follow-up sequences for leads who go quiet</li>
+        <li>Weekly performance reports</li>
+        <li>Unlimited message volume</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WHO THIS IS FOR -->
+  <section class="who">
+    <div class="container">
+      <h2>Built for local med spas, aesthetic clinics, and wellness practices doing $200K–$2M/year.</h2>
+      <ul class="qualifier-list">
+        <li>You're losing leads after-hours or on weekends</li>
+        <li>Your front desk is drowning in DMs</li>
+        <li>Your social media manager just left or is overloaded</li>
+        <li>You want to scale without hiring</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing">
+    <div class="container">
+      <div class="pricing-card">
+        <div class="pricing-eyebrow">Pricing</div>
+        <div class="price">Starts at $500<small>/mo</small></div>
+        <div class="free-banner">First 30 days free</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Want to see it work for your practice?</h2>
+      <p>Book a 15-minute live demo. I'll show you the AI handling DMs in real time — no commitment, no pitch, just proof.</p>
+      <a href="https://calendly.com/your-link" class="btn btn-large">Book my demo →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-line">
+      <span>Alex Benskin</span>
+      <span class="sep">·</span>
+      <span>Muscatine, IA</span>
+      <span class="sep">·</span>
+      <a href="mailto:alex.d.benskin@gmail.com">alex.d.benskin@gmail.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>
